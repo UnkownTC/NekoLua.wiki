@@ -13,7 +13,7 @@
   - 2.3.1. [[file|表-file]]
   - 2.3.2. [[path|表-path]]
   - 2.3.3. [[directory|表-directory]]
-  - 拓展解释：[[PathGruad|扩展‐PathGuard]]
+  - 拓展解释：[[PathGruad|扩展-PathGuard]]
 
 - 2.4 **网络IO**
   - 2.4.1. [[http|表‐http]]
