@@ -33,7 +33,7 @@ end
 
 ---
 
-## websocket.create(url)
+## `websocket.create(url)`
 
 创建 WebSocket 连接。
 
@@ -80,7 +80,7 @@ websocket.create("example.com")
 
 ### 方法
 
-#### `ws:send(text)`
+#### 1. `ws:send(text)`
 
 发送文本消息（UTF-8）。
 
@@ -109,7 +109,7 @@ ws:send("hello")
 
 ---
 
-#### `ws:close()`
+#### 2. `ws:close()`
 
 主动关闭连接。
 
@@ -132,7 +132,7 @@ ws:close()
 
 ### 只读属性
 
-#### `ws.isOpen`
+#### 1. `ws.isOpen`
 
 连接是否处于打开状态。
 
@@ -148,7 +148,7 @@ end
 
 ---
 
-#### `ws.isClosed`
+#### 2. `ws.isClosed`
 
 连接是否已被关闭。
 
