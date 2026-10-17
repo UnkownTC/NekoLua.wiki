@@ -27,7 +27,7 @@ c:sendBytes("example.com", 9000, {0x01, 0x02})
 
 ---
 
-## udp.create([bindPort])
+## `udp.create([bindPort])`
 
 创建 UDP 套接字并绑定本地端口。
 
@@ -72,7 +72,7 @@ udp.create(70000)
 
 ### 方法
 
-#### `conn:send(host, port, text)`
+#### 1.`conn:send(host, port, text)`
 
 向指定地址发送 UTF-8 字符串。
 
@@ -99,7 +99,7 @@ conn:send("example.com", 9000, "hello")
 
 ---
 
-#### `conn:sendBytes(host, port, bytes)`
+#### 2.`conn:sendBytes(host, port, bytes)`
 
 向指定地址发送字节数组。
 
@@ -119,7 +119,7 @@ conn:sendBytes("example.com", 9000, {0x48, 0x65, 0x6C, 0x6C, 0x6F})
 
 ---
 
-#### `conn:close()`
+#### 3.`conn:close()`
 
 关闭套接字。
 
@@ -139,7 +139,7 @@ conn:close()
 
 ### 只读属性
 
-#### `conn.isOpen`
+#### 4.`conn.isOpen`
 
 套接字是否处于打开状态。
 
@@ -151,7 +151,7 @@ end
 
 **返回**：`boolean`（`true` = 未关闭）
 
-#### `conn.isClosed`
+#### 5.`conn.isClosed`
 
 套接字是否已被关闭。
 
@@ -194,7 +194,7 @@ UDP 没有 `onConnect` / `onClose`——不要在 `udp` 对象上设置这两个
 
 ## 回调细节
 
-### onReceive(data, ip, port)
+### 1.`onReceive(data, ip, port)`
 
 | 参数 | 类型 | 说明 |
 |---|---|---|
@@ -204,7 +204,7 @@ UDP 没有 `onConnect` / `onClose`——不要在 `udp` 对象上设置这两个
 
 **二进制数据**：原始字节按 UTF-8 解码——非 UTF-8 数据可能产生乱码或替换字符。`udp` 表**不提供原始字节的接收回调**。
 
-### onError(err)
+### 2.`onError(err)`
 
 | 场景 | `err` 内容 |
 |---|---|
