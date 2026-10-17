@@ -13,7 +13,7 @@
   - 2.3.1. [[file|表‐file]]
   - 2.3.2. [[path|表‐path]]
   - 2.3.3. [[directory|表‐directory]]
-  - 2.4.5 扩展
+  - 2.3.4 扩展
     - [[PathGruad|扩展‐PathGuard]]
 
 - 2.4 **网络IO**
