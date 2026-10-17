@@ -1,10 +1,26 @@
 # directory 表
 
-directory表 用于目录操作。所有路径都过 PathGuard 校验——相对路径以 mod 目录为基准，系统关键目录（C:\Windows 等）会被拦截。
+`directory` 表用于目录操作。所有路径都过 `PathGuard` 校验——相对路径以 mod 目录为基准，系统关键目录（`C:\Windows` 等）会被拦截。
+
+## 概述
+
+```lua
+directory.create("data/cache")
+directory.delete("data/old")            -- 递归删除
+
+if directory.exists("data") then
+    log.info("子项数: " .. directory.count("data"))
+end
+
+local files = directory.listFiles("data")
+local info  = directory.info("data")
+```
+
+创建 / 删除 / 检查 / 列出——文件系统的基础操作，不涉及文件内容（文件读写用 `file`）。
 
 ## 方法
 
-### `directory.create(path)`
+### 1. `directory.create(path)`
 
 递归创建目录（含父级）。
 
@@ -16,12 +32,14 @@ directory.create("data/cache")
 参数：
 
 | 参数 | 类型 | 说明 |
-| -- | -- | -- |
-| path | string | 目录路径，相对 mod 目录或绝对路径 |
+| --- | --- | --- |
+| `path` | string | 目录路径，相对 mod 目录或绝对路径 |
 
 返回值：`true`（永远成功，失败抛异常）
 
-### `directory.delete(path)`
+---
+
+### 2. `directory.delete(path)`
 
 递归删除目录及其所有内容。
 
@@ -32,19 +50,19 @@ directory.delete("data/old")             -- 删除整个目录树
 参数：
 
 | 参数 | 类型 | 说明 |
-| -- | -- | -- |
-| path | string | 目录路径 |
+| --- | --- | --- |
+| `path` | string | 目录路径 |
 
 返回值：
 
 | 结果 | 说明 |
-| -- | -- |
-| true | 删除成功 |
-| false | 目录不存在 |
+| --- | --- |
+| `true` | 删除成功 |
+| `false` | 目录不存在 |
 
 ---
 
-### `directory.exists(path)`
+### 3. `directory.exists(path)`
 
 判断目录是否存在。
 
@@ -54,13 +72,13 @@ if directory.exists("data") then
 end
 ```
 
-返回：boolean
+返回：`boolean`
 
 注意：只判断目录——判断文件用 `file.exists`。
 
 ---
 
-### `directory.empty(path)`
+### 4. `directory.empty(path)`
 
 判断目录是否为空。
 
@@ -73,13 +91,13 @@ end
 返回：
 
 | 结果 | 说明 |
-| -- | -- |
-| true | 存在且为空 |
-| false | 不存在，或有内容 |
+| --- | --- |
+| `true` | 存在且为空 |
+| `false` | 不存在，或有内容 |
 
 ---
 
-### `directory.count(path)`
+### 5. `directory.count(path)`
 
 统计目录下的直接子项数量（不递归）。
 
@@ -91,15 +109,15 @@ log.info("data 下有 " .. n .. " 个子项")
 返回：
 
 | 结果 | 说明 |
-| -- | -- |
-| number | 直接子项数（文件 + 目录） |
-| 0 | 目录不存在 |
+| --- | --- |
+| `number` | 直接子项数（文件 + 目录） |
+| `0` | 目录不存在 |
 
 不递归——`data/a/b/c.txt` 对 `data` 的 count 只算 `a` 一个。
 
 ---
 
-### `directory.list(path)`
+### 6. `directory.list(path)`
 
 列出目录下所有子项（文件和目录混合）。
 
@@ -113,9 +131,9 @@ end
 返回：
 
 | 结果 | 说明 |
-| -- | -- |
-| table | 子项名字数组（不含路径前缀） |
-| nil | 目录不存在 |
+| --- | --- |
+| `table` | 子项名字数组（不含路径前缀） |
+| `nil` | 目录不存在 |
 
 示例：
 
@@ -133,33 +151,33 @@ directory.list("data")
 
 ---
 
-### `directory.listFiles(path)`
+### 7. `directory.listFiles(path)`
 
 只列文件，不含子目录。
 
 ```lua
 local files = directory.listFiles("data")
-→ {"items.json"}
+-- {"items.json"}
 ```
 
-返回：table 或 nil（目录不存在）
+返回：`table` 或 `nil`（目录不存在）
 
 ---
 
-### `directory.listDirectories(path)`
+### 8. `directory.listDirectories(path)`
 
 只列子目录，不含文件。
 
 ```lua
 local dirs = directory.listDirectories("data")
-→ {"cache", "logs"}
+-- {"cache", "logs"}
 ```
 
-返回：table 或 nil
+返回：`table` 或 `nil`
 
 ---
 
-### `directory.info(path)`
+### 9. `directory.info(path)`
 
 获取目录的元信息。
 
@@ -176,11 +194,11 @@ end
 返回：
 
 | 字段 | 类型 | 说明 |
-| -- | -- | -- |
-| name | string | 目录名（不含父路径） |
-| path | string | 完整绝对路径 |
-| created | string | 创建时间（ISO 8601） |
-| modified | string | 最后修改时间（ISO 8601） |
+| --- | --- | --- |
+| `name` | string | 目录名（不含父路径） |
+| `path` | string | 完整绝对路径 |
+| `created` | string | 创建时间（ISO 8601） |
+| `modified` | string | 最后修改时间（ISO 8601） |
 
 `nil` 如果目录不存在。
 
@@ -188,7 +206,7 @@ end
 
 ---
 
-### `directory.move(src, dst)`
+### 10. `directory.move(src, dst)`
 
 移动或重命名目录。
 
@@ -200,16 +218,16 @@ directory.move("data/old_name", "data/new_name")
 参数：
 
 | 参数 | 类型 | 说明 |
-| -- | -- | -- |
-| src | string | 源目录 |
-| dst | string | 目标路径 |
+| --- | --- | --- |
+| `src` | string | 源目录 |
+| `dst` | string | 目标路径 |
 
 返回：
 
 | 结果 | 说明 |
-| -- | -- |
-| true | 移动成功 |
-| false | 源不存在 |
+| --- | --- |
+| `true` | 移动成功 |
+| `false` | 源不存在 |
 
 注意：
 
@@ -219,7 +237,7 @@ directory.move("data/old_name", "data/new_name")
 
 ---
 
-### `directory.copy(src, dst)`
+### 11. `directory.copy(src, dst)`
 
 递归复制目录。
 
@@ -230,22 +248,24 @@ directory.copy("data/template", "data/instance_1")
 参数：
 
 | 参数 | 类型 | 说明 |
-| -- | -- | -- |
-| src | string | 源目录 |
-| dst | string | 目标目录 |
+| --- | --- | --- |
+| `src` | string | 源目录 |
+| `dst` | string | 目标目录 |
 
 返回：
 
 | 结果 | 说明 |
-| -- | -- |
-| true | 复制成功 |
-| false | 源不存在 |
+| --- | --- |
+| `true` | 复制成功 |
+| `false` | 源不存在 |
 
 行为：
 
 - `dst` 不存在时自动创建
 - 递归复制所有文件、子目录
 - 文件已存在会被覆盖
+
+---
 
 ## 路径解析
 
