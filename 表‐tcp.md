@@ -33,7 +33,7 @@ end
 
 ---
 
-## tcp.create(host, port)
+## `tcp.create(host, port)`
 
 创建 TCP 连接。
 
@@ -76,7 +76,7 @@ tcp.create("example.com", 99999)
 
 ### 方法
 
-#### `conn:send(text)`
+#### 1. `conn:send(text)`
 
 发送 UTF-8 字符串。
 
@@ -99,7 +99,7 @@ conn:send("hello\n")
 
 ---
 
-#### `conn:sendBytes(bytes)`
+#### 2. `conn:sendBytes(bytes)`
 
 发送字节数组。
 
@@ -124,7 +124,7 @@ conn:sendBytes({0x48, 0x65, 0x6C, 0x6C, 0x6F})
 
 ---
 
-#### `conn:close()`
+#### 3. `conn:close()`
 
 关闭连接。
 
@@ -144,7 +144,7 @@ conn:close()
 
 ### 只读属性
 
-#### `conn.isOpen`
+#### 1. `conn.isOpen`
 
 连接是否处于打开状态。
 
@@ -160,7 +160,7 @@ end
 
 ---
 
-#### `conn.isClosed`
+#### 2. `conn.isClosed`
 
 连接是否已被关闭。
 
