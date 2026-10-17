@@ -23,9 +23,11 @@ log.info(loaded:readInt32())   -- 42
 
 **一个表覆盖所有 IO**——不需要单独的 `buffer` 表。
 
+---
+
 ## 文件系统
 
-### `file.read(path)`
+### 1. `file.read(path)`
 
 读取文本文件。
 
@@ -53,7 +55,7 @@ end
 
 ---
 
-### `file.read(path, "buffer")`
+### 2. `file.read(path, "buffer")`
 
 读取二进制文件到 buffer 对象。
 
@@ -80,7 +82,7 @@ end
 
 ---
 
-### `file.write(path, content)`
+### 3. `file.write(path, content)`
 
 写入文件（覆盖）。
 
@@ -112,7 +114,7 @@ file.write("data.bin", buf)
 
 ---
 
-### `file.append(path, content)`
+### 4. `file.append(path, content)`
 
 追加到文件末尾。
 
@@ -137,7 +139,7 @@ file.append("data.bin", buf)
 
 ---
 
-### `file.exists(path)`
+### 5. `file.exists(path)`
 
 判断**文件**是否存在。
 
@@ -151,7 +153,7 @@ end
 
 ---
 
-### `file.delete(path)`
+### 6. `file.delete(path)`
 
 删除文件。
 
@@ -172,7 +174,7 @@ end
 
 ---
 
-### `file.size(path)`
+### 7. `file.size(path)`
 
 获取文件大小（字节）。
 
@@ -192,7 +194,7 @@ end
 
 ---
 
-### `file.name(path)`
+### 8. `file.name(path)`
 
 获取文件名（含扩展名）。
 
@@ -204,7 +206,7 @@ log.info(file.name("data/items.json"))   -- "items.json"
 
 ---
 
-### `file.parent(path)`
+### 9. `file.parent(path)`
 
 获取父目录路径。
 
@@ -216,7 +218,7 @@ log.info(file.parent("data/items.json"))   -- "data"
 
 ---
 
-### `file.join(...)`
+### 10. `file.join(...)`
 
 拼接路径片段（跨平台分隔符）。
 
@@ -236,7 +238,7 @@ local p = file.join("data", "cache", "items.json")
 
 ## buffer 构造
 
-### `file.buffer([bytesTable])`
+### 1. `file.buffer([bytesTable])`
 
 创建一个空 buffer 或从字节数组构造。
 
@@ -258,7 +260,7 @@ local buf2 = file.buffer({72, 101, 108, 108, 111})   -- "Hello"
 
 ---
 
-### `file.bufferFromHex(hex)`
+### 2. `file.bufferFromHex(hex)`
 
 从十六进制字符串构造。
 
@@ -277,7 +279,7 @@ log.info(buf:readString(5))   -- "Hello"
 
 ---
 
-### `file.bufferFromBase64(b64)`
+### 3. `file.bufferFromBase64(b64)`
 
 从 Base64 字符串构造。
 
@@ -295,6 +297,8 @@ log.info(buf:readString(5))   -- "Hello"
 **返回**：buffer 对象
 
 **非法 Base64 会抛异常**。
+
+---
 
 ## buffer 实例方法
 
@@ -352,6 +356,8 @@ buffer 对象是一张带元表的 Lua 表。以下是它支持的所有方法�
 |---|---|---|---|
 | `b.position` | number | 读写 | 当前读取位置（0-based） |
 | `b.size` | number | 只读 | 同 `b:length()` |
+
+---
 
 ## 路径解析
 
